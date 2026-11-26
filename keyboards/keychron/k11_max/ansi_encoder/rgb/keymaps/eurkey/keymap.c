@@ -1,4 +1,4 @@
-// Genererad av Keychron Keymap Builder 2026-10-14
+// Genererad av Keychron Keymap Builder 2026-11-26
 // Tangentbord: Keychron K11 Max ANSI RGB Knob (keychron/k11_max/ansi_encoder/rgb)
 // Redigera helst i verktyget – ändringar här skrivs över vid nästa export.
 
@@ -10,28 +10,26 @@ enum layers {
     MAC,         // 0: Mac
     WIN,         // 1: Windows
     SYM,         // 2: Symbol
-    FUN,         // 3: Funktion
+    MFUN,        // 3: Fun Mac
+    WFUN,        // 4: Fun Win
 };
-
-// Tap-hold med valfri tryck-/hålltangent (tryck-delen ersätts i process_record_user)
-#define TH_0   MT(MOD_RSFT, KC_O)           // tryck: EU_ODIA, håll: KC_RSFT
 
 // clang-format off
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [MAC] = LAYOUT_69_ansi(
         KC_ESC,             KC_1,               KC_2,               KC_3,               KC_4,               KC_5,               KC_6,               KC_7,               KC_8,               KC_9,               KC_0,               KC_MINS,            KC_EQL,             KC_BSPC,            KC_MUTE,
         KC_TAB,             KC_Q,               KC_W,               KC_E,               KC_R,               KC_T,               KC_Y,               KC_U,               KC_I,               KC_O,               KC_P,               EU_ARNG,            KC_QUOT,            KC_SLSH,            KC_DEL,
-        MO(FUN),            MT(MOD_LSFT, KC_A), MT(MOD_LCTL, KC_S), MT(MOD_LALT, KC_D), MT(MOD_LGUI, KC_F), KC_G,               KC_H,               MT(MOD_RGUI, KC_J), MT(MOD_RALT, KC_K), MT(MOD_RCTL, KC_L), TH_0,               EU_ADIA,            KC_ENT,             KC_HOME,
-        KC_LSFT,            KC_Z,               KC_X,               KC_C,               KC_V,               KC_B,               KC_B,               KC_N,               KC_M,               KC_COMM,            KC_DOT,             KC_QUES,            KC_RSFT,            KC_UP,
-        KC_LCTL,            KC_LALT,            KC_LGUI,            LT(SYM, KC_SPC),    LT(FUN, KC_TAB),    LT(FUN, KC_ENT),    LT(SYM, KC_BSPC),   KC_RALT,            KC_LEFT,            KC_DOWN,            KC_RGHT
+        KC_LSFT,            MT(MOD_LSFT, KC_A), MT(MOD_LCTL, KC_S), MT(MOD_LALT, KC_D), MT(MOD_LGUI, KC_F), KC_G,               KC_H,               MT(MOD_RGUI, KC_J), MT(MOD_RALT, KC_K), MT(MOD_RCTL, KC_L), MT(MOD_RSFT, KC_O), MT(MOD_RSFT, KC_A), KC_ENT,             KC_HOME,
+        KC_LGUI,            MT(MOD_LALT, KC_Z), MT(MOD_LCTL, KC_X), KC_C,               KC_V,               KC_B,               KC_B,               KC_N,               KC_M,               KC_COMM,            KC_DOT,             KC_QUES,            KC_RALT,            KC_UP,
+        KC_LCTL,            KC_LALT,            KC_LGUI,            LT(SYM, KC_SPC),    LT(MFUN, KC_TAB),   LT(MFUN, KC_ENT),   LT(SYM, KC_BSPC),   KC_RALT,            KC_LEFT,            KC_DOWN,            KC_RGHT
     ),
 
     [WIN] = LAYOUT_69_ansi(
-        KC_ESC,           KC_1,             KC_2,             KC_3,             KC_4,             KC_5,             KC_6,             KC_7,             KC_8,             KC_9,             KC_0,             KC_MINS,          KC_EQL,           KC_BSPC,          KC_MUTE,
-        KC_TAB,           KC_Q,             KC_W,             KC_E,             KC_R,             KC_T,             KC_Y,             KC_U,             KC_I,             KC_O,             KC_P,             EU_ARNG,          KC_QUOT,          KC_SLSH,          KC_DEL,
-        MO(FUN),          KC_A,             KC_S,             KC_D,             KC_F,             KC_G,             KC_H,             KC_J,             KC_K,             KC_L,             EU_ODIA,          EU_ADIA,          KC_ENT,           KC_HOME,
-        KC_LSFT,          KC_Z,             KC_X,             KC_C,             KC_V,             KC_B,             KC_B,             KC_N,             KC_M,             KC_COMM,          KC_DOT,           KC_QUES,          KC_RSFT,          KC_UP,
-        KC_LCTL,          KC_LALT,          KC_LGUI,          KC_SPC,           LT(FUN, KC_TAB),  LT(FUN, KC_ENT),  LT(SYM, KC_BSPC), KC_RALT,          KC_LEFT,          KC_DOWN,          KC_RGHT
+        KC_ESC,             KC_1,               KC_2,               KC_3,               KC_4,               KC_5,               KC_6,               KC_7,               KC_8,               KC_9,               KC_0,               KC_MINS,            KC_EQL,             KC_BSPC,            KC_MUTE,
+        KC_TAB,             KC_Q,               KC_W,               KC_E,               KC_R,               KC_T,               KC_Y,               KC_U,               KC_I,               KC_O,               KC_P,               EU_ARNG,            KC_QUOT,            KC_SLSH,            KC_DEL,
+        KC_LSFT,            MT(MOD_LSFT, KC_A), MT(MOD_LGUI, KC_S), MT(MOD_LALT, KC_D), MT(MOD_LCTL, KC_F), KC_G,               KC_H,               MT(MOD_RCTL, KC_J), MT(MOD_RALT, KC_K), MT(MOD_RGUI, KC_L), MT(MOD_RSFT, KC_O), MT(MOD_RSFT, KC_A), KC_ENT,             KC_HOME,
+        KC_LCTL,            MT(MOD_LALT, KC_Z), MT(MOD_LGUI, KC_X), KC_C,               KC_V,               KC_B,               KC_B,               KC_N,               KC_M,               KC_COMM,            KC_DOT,             KC_QUES,            KC_RALT,            KC_UP,
+        KC_LCTL,            KC_LALT,            KC_LGUI,            LT(SYM, KC_SPC),    LT(WFUN, KC_TAB),   LT(WFUN, KC_ENT),   LT(SYM, KC_BSPC),   KC_RALT,            KC_LEFT,            KC_DOWN,            KC_RGHT
     ),
 
     [SYM] = LAYOUT_69_ansi(
@@ -42,12 +40,20 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______,      _______,      _______,      LGUI(KC_SPC), _______,      _______,      LGUI(KC_SPC), _______,      KC_HOME,      KC_PGDN,      KC_END
     ),
 
-    [FUN] = LAYOUT_69_ansi(
-        KC_F12,           KC_F1,            KC_F2,            KC_F3,            KC_F4,            KC_F5,            KC_F6,            KC_F7,            KC_F8,            KC_F9,            KC_F10,           KC_F11,           KC_F12,           _______,          _______,
-        KC_VOLD,          KC_MUTE,          KC_VOLU,          KC_MPRV,          KC_MPLY,          KC_MNXT,          KC_PGUP,          KC_HOME,          KC_UP,            KC_END,           _______,          _______,          _______,          _______,          KC_INS,
-        _______,          KC_LSFT,          KC_LCTL,          KC_LALT,          KC_LGUI,          _______,          KC_PGDN,          KC_LEFT,          KC_DOWN,          KC_RGHT,          _______,          _______,          _______,          KC_END,
-        _______,          LGUI(KC_Z),       LGUI(KC_X),       LGUI(KC_C),       LGUI(KC_V),       LSFT(LGUI(KC_V)), _______,          _______,          LGUI(KC_LBRC),    _______,          LGUI(KC_RBRC),    _______,          _______,          KC_PGUP,
-        _______,          _______,          _______,          LGUI(KC_SPC),     _______,          _______,          LGUI(KC_SPC),     _______,          KC_HOME,          KC_PGDN,          KC_END
+    [MFUN] = LAYOUT_69_ansi(
+        KC_F12,                KC_F1,                 KC_F2,                 KC_F3,                 KC_F4,                 KC_F5,                 KC_F6,                 KC_F7,                 KC_F8,                 KC_F9,                 KC_F10,                KC_F11,                KC_F12,                _______,               _______,
+        _______,               XXXXXXX,               KC_VOLD,               KC_MUTE,               KC_VOLU,               XXXXXXX,               KC_PGUP,               KC_HOME,               KC_UP,                 KC_END,                XXXXXXX,               XXXXXXX,               _______,               _______,               KC_INS,
+        _______,               KC_LSFT,               MT(MOD_LCTL, KC_MPRV), MT(MOD_LALT, KC_MPLY), MT(MOD_LGUI, KC_MNXT), XXXXXXX,               KC_PGDN,               KC_LEFT,               KC_DOWN,               KC_RGHT,               XXXXXXX,               XXXXXXX,               _______,               KC_END,
+        _______,               MT(MOD_LALT, KC_F13),  MT(MOD_LCTL, KC_F14),  LGUI(KC_C),            LGUI(KC_V),            LSFT(LGUI(KC_V)),      _______,               LSFT(LGUI(KC_V)),      LGUI(KC_V),            LGUI(KC_C),            LGUI(KC_X),            LGUI(KC_Z),            _______,               KC_PGUP,
+        _______,               _______,               _______,               _______,               _______,               _______,               KC_DEL,                _______,               KC_HOME,               KC_PGDN,               KC_END
+    ),
+
+    [WFUN] = LAYOUT_69_ansi(
+        KC_F12,                KC_F1,                 KC_F2,                 KC_F3,                 KC_F4,                 KC_F5,                 KC_F6,                 KC_F7,                 KC_F8,                 KC_F9,                 KC_F10,                KC_F11,                KC_F12,                _______,               _______,
+        _______,               XXXXXXX,               KC_VOLD,               KC_MUTE,               KC_VOLU,               XXXXXXX,               KC_PGUP,               KC_HOME,               KC_UP,                 KC_END,                XXXXXXX,               XXXXXXX,               _______,               _______,               KC_INS,
+        _______,               KC_LSFT,               MT(MOD_LGUI, KC_MPRV), MT(MOD_LALT, KC_MPLY), MT(MOD_LCTL, KC_MNXT), XXXXXXX,               KC_PGDN,               KC_LEFT,               KC_DOWN,               KC_RGHT,               XXXXXXX,               XXXXXXX,               _______,               KC_END,
+        _______,               MT(MOD_LALT, KC_F15),  MT(MOD_LGUI, KC_F16),  LCTL(KC_C),            LCTL(KC_V),            LGUI(KC_V),            _______,               LGUI(KC_V),            LCTL(KC_V),            LCTL(KC_C),            LCTL(KC_X),            LCTL(KC_Z),            _______,               KC_PGUP,
+        _______,               _______,               _______,               _______,               _______,               _______,               KC_DEL,                _______,               KC_HOME,               KC_PGDN,               KC_END
     )
 };
 // clang-format on
@@ -57,38 +63,46 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][2] = {
     [MAC] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
     [WIN] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
     [SYM] = {ENCODER_CCW_CW(RGB_VAD, RGB_VAI)},
-    [FUN] = {ENCODER_CCW_CW(_______, _______)},
+    [MFUN] = {ENCODER_CCW_CW(_______, _______)},
+    [WFUN] = {ENCODER_CCW_CW(_______, _______)},
 };
 #endif
 
-// Trycker/släpper en keycode från tap-hold och tap dance
-static void ka_key(uint16_t keycode, bool pressed) {
-    if (keycode == KC_NO) return;
-    if (IS_QK_MOMENTARY(keycode)) {
-        if (pressed) layer_on(QK_MOMENTARY_GET_LAYER(keycode)); else layer_off(QK_MOMENTARY_GET_LAYER(keycode));
-        return;
-    }
-    if (IS_QK_TOGGLE_LAYER(keycode)) {
-        if (pressed) layer_invert(QK_TOGGLE_LAYER_GET_LAYER(keycode));
-        return;
-    }
-    if (IS_QK_TO(keycode)) {
-        if (pressed) layer_move(QK_TO_GET_LAYER(keycode));
-        return;
-    }
-    if (pressed) register_code16(keycode); else unregister_code16(keycode);
-}
+// OBS: Keymap Builder tömmer process_record_user vid export – lägg tillbaka detta efteråt.
+// Tryck-delen för tap-hold-tangenter vars tryck inte är en enkel keycode.
+// KC_F13–KC_F16 är bara unika platshållare och skickas aldrig.
+typedef struct {
+    uint16_t tap_hold;
+    uint16_t tap;
+} tap_override_t;
+
+static const tap_override_t tap_overrides[] = {
+    {MT(MOD_RSFT, KC_O),   EU_ODIA},     // Ö / RShift
+    {MT(MOD_RSFT, KC_A),   EU_ADIA},     // Ä / RShift
+    {MT(MOD_LALT, KC_F13), LGUI(KC_Z)},  // MFUN: Cmd+Z / Alt
+    {MT(MOD_LCTL, KC_F14), LGUI(KC_X)},  // MFUN: Cmd+X / Ctrl
+    {MT(MOD_LALT, KC_F15), LCTL(KC_Z)},  // WFUN: Ctrl+Z / Alt
+    {MT(MOD_LGUI, KC_F16), LCTL(KC_X)},  // WFUN: Ctrl+X / Win
+};
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-    switch (keycode) {
-        case TH_0:
-            if (record->tap.count) {
-                ka_key(EU_ODIA, record->event.pressed);
+    if (!process_record_keychron_common(keycode, record)) {
+        return false;
+    }
+
+    if (record->tap.count) {
+        for (uint8_t i = 0; i < ARRAY_SIZE(tap_overrides); i++) {
+            if (keycode == tap_overrides[i].tap_hold) {
+                if (record->event.pressed) {
+                    register_code16(tap_overrides[i].tap);
+                } else {
+                    unregister_code16(tap_overrides[i].tap);
+                }
                 return false;
             }
-            break;
+        }
     }
     return true;
 }
 
-// @kmb {"board":"k11_max","layers":[{"label":"Mac","color":"#868e96"},{"label":"Windows","color":"#4c6ef5"},{"label":"Symbol","color":"#12b886"},{"label":"Funktion","color":"#fab005"}],"macros":[]}
+// @kmb {"board":"k11_max","layers":[{"label":"Mac","color":"#868e96"},{"label":"Windows","color":"#4c6ef5"},{"label":"Symbol","color":"#12b886"},{"label":"Fun Mac","color":"#fab005"},{"label":"Fun Win","color":"#fd7e14"}],"macros":[]}
