@@ -1,4 +1,5 @@
-// Configure the global tapping term (default: 200ms)
+// Genererad av Keychron Keymap Builder 2026-10-14
+#pragma once
+
 #define TAPPING_TERM 200
-// Enable rapid switch from tap to hold, disables double tap hold auto-repeat.
 #define QUICK_TAP_TERM 0
