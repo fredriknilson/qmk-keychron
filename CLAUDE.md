@@ -69,7 +69,8 @@ Mac/Win switching is done only via the hardware DIP switch, with no layer combo.
 | | A | S | D | F | J | K | L | Ö | Ä |
 |---|---|---|---|---|---|---|---|---|---|
 | `MAC` | Shift | Ctrl | Alt | GUI | GUI | Alt | Ctrl | Shift | Shift |
-| `WIN` | Shift | GUI | Alt | Ctrl | Ctrl | Alt | GUI | Shift | Shift |
+
+`WIN` has no home row mods: A–L are plain keys and Ö/Ä are `EU_ODIA`/`EU_ADIA` directly.
 
 These use `MT()` macros, so `TAPPING_TERM` in the keymap `config.h` controls tap vs. hold behavior.
 
