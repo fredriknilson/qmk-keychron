@@ -66,17 +66,17 @@ Mac/Win switching is done only via the hardware DIP switch, with no layer combo.
 
 ### Home row mods (HRMS)
 
-| | A | S | D | F | J | K | L | Ö | Ä |
-|---|---|---|---|---|---|---|---|---|---|
-| `MAC` | Shift | Ctrl | Alt | GUI | GUI | Alt | Ctrl | Shift | Shift |
+| | A | S | D | F | J | K | L | Ö |
+|---|---|---|---|---|---|---|---|---|
+| `MAC` | Shift | Ctrl | Alt | GUI | GUI | Alt | Ctrl | Shift |
 
-`WIN` has no home row mods: A–L are plain keys and Ö/Ä are `EU_ODIA`/`EU_ADIA` directly.
+Ä is plain `EU_ADIA` (no hold) on `MAC`. `WIN` has no home row mods: A–L are plain keys and Ö/Ä are `EU_ODIA`/`EU_ADIA` directly.
 
 These use `MT()` macros, so `TAPPING_TERM` in the keymap `config.h` controls tap vs. hold behavior.
 
 ### Tap overrides (`process_record_user`)
 
-`MT()` only accepts basic keycodes as the tap part, so Ö/Ä use `MT(MOD_RSFT, KC_O)` / `MT(MOD_RSFT, KC_A)` as placeholders, and the `tap_overrides` table swaps the tap for `EU_ODIA` / `EU_ADIA`. `process_record_user` must also call `process_record_keychron_common()` first, or the BT/Keychron keys stop working.
+`MT()` only accepts basic keycodes as the tap part, so Ö on `MAC` uses `MT(MOD_RSFT, KC_O)` as a placeholder, and the `tap_overrides` table swaps the tap for `EU_ODIA`. `process_record_user` must also call `process_record_keychron_common()` first, or the BT/Keychron keys stop working.
 
 **Keychron Keymap Builder:** the files are exported from this tool, and each export empties `process_record_user`. After re-exporting, restore the `tap_overrides` table and the `process_record_keychron_common()` call before flashing.
 
