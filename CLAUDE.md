@@ -59,7 +59,7 @@ The layout is adapted from the user's ZSA Voyager layout (Oryx `qQqR4`). Keys th
 | 4 | `WFUN` | Windows equivalent of `MFUN` (Ctrl shortcuts, Win+V for clipboard history) |
 
 Layer access:
-- Caps Lock position: `MO(MFUN)` on `MAC`, `MO(WFUN)` on `WIN`
+- Caps Lock position: `KC_HYPR` (Hyper = Ctrl+Shift+Alt+GUI) on both `MAC` and `WIN`
 - Thumb row: `LT(SYM, Space)`, `LT(FUN, Tab)`, `LT(FUN, Enter)`, `LT(SYM, Backspace)` (FUN = `MFUN`/`WFUN` per base layer); on `WIN` the left Space is plain `KC_SPC` with no hold
 
 Mac/Win switching is done only via the hardware DIP switch, with no layer combo. Right Shift position is `KC_RALT` (AltGr for Eurkey).
